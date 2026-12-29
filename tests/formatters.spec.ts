@@ -134,4 +134,30 @@ test.group('formatters', () => {
       'India'
     )
   })
+
+  test('keeps previously cached formatters after another locale or option set', ({ assert }) => {
+    const number = formatters.number('en-US', { style: 'currency', currency: 'USD' })
+    formatters.number('en-US', { style: 'currency', currency: 'EUR' })
+    assert.strictEqual(formatters.number('en-US', { style: 'currency', currency: 'USD' }), number)
+
+    const date = formatters.date('en-US')
+    formatters.date('fr-FR')
+    assert.strictEqual(formatters.date('en-US'), date)
+
+    const plural = formatters.plural('en-US')
+    formatters.plural('fr-FR')
+    assert.strictEqual(formatters.plural('en-US'), plural)
+
+    const relative = formatters.relative('en-US')
+    formatters.relative('fr-FR')
+    assert.strictEqual(formatters.relative('en-US'), relative)
+
+    const list = formatters.list('en-US')
+    formatters.list('fr-FR')
+    assert.strictEqual(formatters.list('en-US'), list)
+
+    const displayNames = formatters.displayNames('en-US', { type: 'language' })
+    formatters.displayNames('fr-FR', { type: 'language' })
+    assert.strictEqual(formatters.displayNames('en-US', { type: 'language' }), displayNames)
+  })
 })
